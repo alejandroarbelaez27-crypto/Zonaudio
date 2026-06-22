@@ -1,0 +1,19 @@
+# Blueprint de Render: un solo Web Service que compila el frontend (Vite) y lo
+# sirve junto a la API Express. SQLite corre en modo efimero/demo: la base se
+# siembra automaticamente al arrancar (ver server/src/initDb.js) y se resetea
+# en cada deploy o reinicio porque el disco del plan free no es persistente.
+services:
+  - type: web
+    name: zonaudio
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace client
+    startCommand: npm run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      - key: AUTH_SECRET
+        generateValue: true
