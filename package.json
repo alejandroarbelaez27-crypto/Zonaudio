@@ -14,7 +14,7 @@
     "server"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20 <21"
   },
   "devDependencies": {
     "concurrently": "^9.2.0"
