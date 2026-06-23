@@ -14,6 +14,6 @@ services:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
-        value: 20.18.1
+        value: 20.19.0
       - key: AUTH_SECRET
         generateValue: true
